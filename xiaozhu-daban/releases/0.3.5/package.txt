@@ -1,0 +1,6 @@
+sha256=2b3e1a4576f4ab18ad1f6a022830977ba2865ab821cbcb679f565940907b2e0a
+size=1215253
+baseVersion=0.3.4
+targetVersion=0.3.5
+sourceCommit=d2345f05ed96578f5f15d7ed04e2226f1213fdbc
+validatedRun=46355708981
