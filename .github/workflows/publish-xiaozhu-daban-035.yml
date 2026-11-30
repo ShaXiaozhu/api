@@ -1,0 +1,65 @@
+name: Publish XiaoZhu Daban 0.3.5 package
+run-name: Publish XiaoZhu Daban 0.3.5 update package
+
+on:
+  push:
+    branches: ['xiaozhu-daban-0.3.5-package-20261130']
+    paths: ['.github/workflows/publish-xiaozhu-daban-035.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Check out staging branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: true
+          fetch-depth: 2
+
+      - name: Download compact validated delivery and extract update package
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $url = 'https://sdmntprwestcentralus.oaiusercontent.com/files/00000000-cc54-81fb-a3ab-7eca6c6277b9/raw?se=2026-11-30T05%3A00%3A18Z&sp=r&sv=2026-06-06&sr=b&scid=a462d519-14e5-5b7b-b8c2-90d0b9eb7ba4&skoid=80e81ea6-3c08-46f9-bd84-b87176742bcd&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-11-30T01%3A22%3A17Z&ske=2026-12-01T01%3A22%3A17Z&sks=b&skv=2026-06-06&sig=cCctvRGB89upVh%2BPNozAT49BDtyiwHHP%2BohCuvMnvXw%3D'
+          $outer = Join-Path $env:RUNNER_TEMP 'xiaozhu-035-compact-delivery.zip'
+          $extract = Join-Path $env:RUNNER_TEMP 'xiaozhu-035-delivery'
+          Invoke-WebRequest $url -OutFile $outer -TimeoutSec 300
+          $outerHash = (Get-FileHash $outer -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($outerHash -cne '989fba5e0497cc14f47fa64e5601bc22b9cb70367afc7ea42d616f2f92d78cd7') { throw "Compact artifact mismatch: $outerHash" }
+          Expand-Archive $outer $extract -Force
+          $package = Join-Path $extract 'XiaoZhu.Daban-0.3.5-update-from-0.3.4.zip'
+          if (-not (Test-Path $package)) { throw 'Update package is missing.' }
+          $packageHash = (Get-FileHash $package -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($packageHash -cne '2b3e1a4576f4ab18ad1f6a022830977ba2865ab821cbcb679f565940907b2e0a') { throw "Update package mismatch: $packageHash" }
+          if ((Get-Item $package).Length -ne 1215253) { throw 'Update package size mismatch.' }
+          Copy-Item $package (Join-Path $env:RUNNER_TEMP 'XiaoZhu.Daban-0.3.5-update-from-0.3.4.zip')
+
+      - name: Commit verified binary to public main branch
+        run: |
+          $ErrorActionPreference = 'Stop'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin main
+          git checkout -B publish-target origin/main
+          $directory = 'xiaozhu-daban/releases/0.3.5'
+          New-Item -ItemType Directory -Path $directory -Force | Out-Null
+          Copy-Item (Join-Path $env:RUNNER_TEMP 'XiaoZhu.Daban-0.3.5-update-from-0.3.4.zip') (Join-Path $directory 'XiaoZhu.Daban-0.3.5-update-from-0.3.4.zip') -Force
+          @(
+            'sha256=2b3e1a4576f4ab18ad1f6a022830977ba2865ab821cbcb679f565940907b2e0a',
+            'size=1215253',
+            'baseVersion=0.3.4',
+            'targetVersion=0.3.5',
+            'sourceCommit=d2345f05ed96578f5f15d7ed04e2226f1213fdbc',
+            'validatedRun=46355708981'
+          ) | Set-Content (Join-Path $directory 'package.txt') -Encoding ascii
+          git add $directory
+          git diff --cached --check
+          git commit -m 'release: publish XiaoZhu Daban 0.3.5 update package'
+          git push origin HEAD:main
