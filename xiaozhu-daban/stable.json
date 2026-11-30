@@ -2,17 +2,23 @@
   "schemaVersion": 1,
   "channel": "stable",
   "release": {
-    "version": "0.3.4",
+    "version": "0.3.5",
     "minimumAutoUpdateVersion": "0.3.4",
-    "title": "小猪打板 0.3.4",
-    "publishedAtUtc": "2026-11-27T13:10:00Z",
+    "title": "小猪打板 0.3.5",
+    "publishedAtUtc": "2026-11-30T04:58:00Z",
     "releaseNotes": [
-      "新增主界面检查更新入口与新版本提示条。",
-      "新增启动后自动检查更新设置。",
-      "支持软件内下载、SHA-256 校验、安全替换、失败回滚和自动重启。",
-      "更新包逐文件校验，拒绝路径穿越、符号链接、重复路径和未登记文件。"
+      "筛选结果中的入选时间改为当前交易日第一次入选的时间。",
+      "同一交易日内重复扫描不再刷新入选时间。",
+      "关闭并重新启动程序后，继续使用当天已记录的首次入选时间。",
+      "下一交易日自动清除上一交易日记录，并从首次入选重新计时。",
+      "周末和已知法定休市日不会建立新的首次入选记录。"
     ],
-    "package": null,
+    "package": {
+      "url": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.5/XiaoZhu.Daban-0.3.5-update-from-0.3.4.zip",
+      "sha256": "2b3e1a4576f4ab18ad1f6a022830977ba2865ab821cbcb679f565940907b2e0a",
+      "size": 1215253,
+      "fileName": "XiaoZhu.Daban-0.3.5-update-from-0.3.4.zip"
+    },
     "manualDownloadUrl": ""
   }
 }
