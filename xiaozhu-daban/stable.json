@@ -2,22 +2,22 @@
   "schemaVersion": 1,
   "channel": "stable",
   "release": {
-    "version": "0.3.5",
-    "minimumAutoUpdateVersion": "0.3.4",
-    "title": "小猪打板 0.3.5",
-    "publishedAtUtc": "2026-11-30T04:58:00Z",
+    "version": "0.3.6",
+    "minimumAutoUpdateVersion": "0.3.5",
+    "title": "小猪打板 0.3.6",
+    "publishedAtUtc": "2026-11-30T12:44:38Z",
     "releaseNotes": [
-      "筛选结果中的入选时间改为当前交易日第一次入选的时间。",
-      "同一交易日内重复扫描不再刷新入选时间。",
-      "关闭并重新启动程序后，继续使用当天已记录的首次入选时间。",
-      "下一交易日自动清除上一交易日记录，并从首次入选重新计时。",
-      "周末和已知法定休市日不会建立新的首次入选记录。"
+      "修复东方财富智能选股业务代码 307 导致扫描中止的问题。",
+      "遇到业务代码 307 时刷新 fingerprint 与 timestamp，并执行最多两次有界退避重试。",
+      "补充智能选股页面所需的 Origin、curpage 和 jumpsource 请求头。",
+      "持续返回 307 时明确提示失败，不把业务拒绝伪装为空候选或局部分页。",
+      "保留 201、400、405、429、认证失败及分页完整性检查的严格处理。"
     ],
     "package": {
-      "url": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.5/XiaoZhu.Daban-0.3.5-update-from-0.3.4.zip",
-      "sha256": "2b3e1a4576f4ab18ad1f6a022830977ba2865ab821cbcb679f565940907b2e0a",
-      "size": 1215253,
-      "fileName": "XiaoZhu.Daban-0.3.5-update-from-0.3.4.zip"
+      "url": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.6/XiaoZhu.Daban-0.3.6-update-from-0.3.5.zip",
+      "sha256": "bb3f4a79d384ff816e57e2baf98c2fb69252032fb7d78d0a4db5d0f63001a298",
+      "size": 1216402,
+      "fileName": "XiaoZhu.Daban-0.3.6-update-from-0.3.5.zip"
     },
     "manualDownloadUrl": ""
   }
