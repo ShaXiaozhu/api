@@ -1,0 +1,48 @@
+name: Verify XiaoZhu Daban 0.3.5 public channel
+run-name: Verify public stable manifest and package
+
+on:
+  push:
+    branches: ['xiaozhu-daban-0.3.5-package-20261130']
+    paths: ['.github/workflows/verify-xiaozhu-daban-035.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 8
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Download the exact public URLs used by the client
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $manifestUrl = 'https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/stable.json'
+          $expectedPackageUrl = 'https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.5/XiaoZhu.Daban-0.3.5-update-from-0.3.4.zip'
+          $manifestPath = Join-Path $env:RUNNER_TEMP 'stable.json'
+          $packagePath = Join-Path $env:RUNNER_TEMP 'XiaoZhu.Daban-0.3.5-update-from-0.3.4.zip'
+          Invoke-WebRequest $manifestUrl -OutFile $manifestPath -TimeoutSec 60
+          $manifest = Get-Content $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+          if ($manifest.schemaVersion -ne 1 -or $manifest.channel -cne 'stable') { throw 'Stable manifest header is invalid.' }
+          if ($manifest.release.version -cne '0.3.5' -or $manifest.release.minimumAutoUpdateVersion -cne '0.3.4') { throw 'Stable release version is invalid.' }
+          if ($manifest.release.package.url -cne $expectedPackageUrl) { throw 'Stable package URL is invalid.' }
+          if ($manifest.release.package.sha256 -cne '2b3e1a4576f4ab18ad1f6a022830977ba2865ab821cbcb679f565940907b2e0a' -or $manifest.release.package.size -ne 1215253) { throw 'Stable package identity is invalid.' }
+          Invoke-WebRequest $manifest.release.package.url -OutFile $packagePath -TimeoutSec 120
+          $actualSize = (Get-Item $packagePath).Length
+          $actualHash = (Get-FileHash $packagePath -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actualSize -ne 1215253 -or $actualHash -cne '2b3e1a4576f4ab18ad1f6a022830977ba2865ab821cbcb679f565940907b2e0a') { throw 'Downloaded public package did not match the stable manifest.' }
+          [ordered]@{
+            schemaVersion = 1
+            success = $true
+            checkedAtUtc = [DateTimeOffset]::UtcNow.ToString('o')
+            manifestUrl = $manifestUrl
+            latestVersion = $manifest.release.version
+            minimumAutoUpdateVersion = $manifest.release.minimumAutoUpdateVersion
+            packageUrl = $manifest.release.package.url
+            packageSize = $actualSize
+            packageSha256 = $actualHash
+          } | ConvertTo-Json -Depth 4 | Write-Host
