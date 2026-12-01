@@ -1,0 +1,114 @@
+name: Publish XiaoZhu Daban 0.3.8 stable
+run-name: Publish XiaoZhu Daban 0.3.8 to the public updater channel
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-xiaozhu-038.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-xiaozhu-daban-038-stable
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out public update repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: true
+          fetch-depth: 1
+
+      - name: Download and verify validated 0.3.8 delivery
+        shell: bash
+        run: |
+          set -euo pipefail
+          artifact_url='https://sdmntprcentralus.oaiusercontent.com/files/00000000-84c0-81f5-a67a-2cbdfc88eb70/raw?se=2026-12-01T04%3A49%3A25Z&sp=r&sv=2026-06-06&sr=b&scid=692f3988-ae46-528c-bac1-25f91323f5c8&skoid=80e81ea6-3c08-46f9-bd84-b87176742bcd&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-01T00%3A03%3A25Z&ske=2026-12-02T00%3A03%3A25Z&sks=b&skv=2026-06-06&sig=BZZ/b2Rg7NUAlNQ1%2BX28lIoB0Z/ZGHsYSfelD6dc6H8%3D'
+          curl --fail --location --retry 3 --retry-delay 2 "$artifact_url" --output /tmp/xiaozhu-038-artifact.zip
+          echo '76185688f878d35f35f3e0d39258227c9fa7f11fa80f8093532de48a7161dd49  /tmp/xiaozhu-038-artifact.zip' | sha256sum --check --strict
+          mkdir -p /tmp/xiaozhu-038-artifact
+          unzip -q /tmp/xiaozhu-038-artifact.zip -d /tmp/xiaozhu-038-artifact
+          package="$(find /tmp/xiaozhu-038-artifact -type f -name 'XiaoZhu.Daban-0.3.8-update-from-0.3.7.zip' -print -quit)"
+          test -n "$package"
+          echo 'b311d8233149ffc1c2076593fbe7c5b152938ac72cd2a1b6fdc2489fcc7e1e83  '"$package" | sha256sum --check --strict
+          test "$(stat -c '%s' "$package")" = '1239280'
+          unzip -t "$package" >/tmp/update-unzip-test.txt
+          mkdir -p xiaozhu-daban/releases/0.3.8
+          cp "$package" xiaozhu-daban/releases/0.3.8/XiaoZhu.Daban-0.3.8-update-from-0.3.7.zip
+
+      - name: Publish the 0.3.8 stable manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > xiaozhu-daban/stable.json <<'JSON'
+          {
+            "schemaVersion": 1,
+            "channel": "stable",
+            "release": {
+              "version": "0.3.8",
+              "minimumAutoUpdateVersion": "0.3.7",
+              "title": "小猪打板 0.3.8",
+              "publishedAtUtc": "2026-12-01T04:43:37Z",
+              "releaseNotes": [
+                "修复用户网络中两个东方财富智能选股节点持续返回业务代码 307 后整轮失败的问题。",
+                "双节点均被拒绝时自动打开东方财富官方网页会话；按网页提示完成验证后，当前扫描继续执行。",
+                "成功网页会话会在后续分页和扫描轮次中复用，减少重复验证。",
+                "网页会话使用独立 WebView2 本地目录，不记录 Cookie 值，也不修改同花顺 Cookie。",
+                "保留完整分页、失败不伪装为空候选、有限恢复和用户数据保护规则。"
+              ],
+              "package": {
+                "url": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.8/XiaoZhu.Daban-0.3.8-update-from-0.3.7.zip",
+                "sha256": "b311d8233149ffc1c2076593fbe7c5b152938ac72cd2a1b6fdc2489fcc7e1e83",
+                "size": 1239280,
+                "fileName": "XiaoZhu.Daban-0.3.8-update-from-0.3.7.zip"
+              },
+              "manualDownloadUrl": ""
+            }
+          }
+          JSON
+          python - <<'PY'
+          import json
+          data=json.load(open('xiaozhu-daban/stable.json',encoding='utf-8'))
+          release=data['release']
+          assert data['schemaVersion']==1 and data['channel']=='stable'
+          assert release['version']=='0.3.8'
+          assert release['minimumAutoUpdateVersion']=='0.3.7'
+          assert release['package']['sha256']=='b311d8233149ffc1c2076593fbe7c5b152938ac72cd2a1b6fdc2489fcc7e1e83'
+          assert release['package']['size']==1239280
+          PY
+
+      - name: Commit public package and channel switch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add xiaozhu-daban/stable.json xiaozhu-daban/releases/0.3.8/XiaoZhu.Daban-0.3.8-update-from-0.3.7.zip
+          git diff --cached --check
+          git commit -m 'release: publish XiaoZhu Daban 0.3.8 stable channel'
+          git push origin HEAD:main
+
+      - name: Verify the public client endpoints
+        shell: bash
+        run: |
+          set -euo pipefail
+          stamp="$(date +%s)"
+          manifest_url="https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/stable.json?verify=$stamp"
+          package_url="https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.8/XiaoZhu.Daban-0.3.8-update-from-0.3.7.zip?verify=$stamp"
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent --show-error --location -H 'Cache-Control: no-cache' "$manifest_url" -o /tmp/stable.json && \
+               python -c "import json; d=json.load(open('/tmp/stable.json')); assert d['release']['version']=='0.3.8'"; then
+              break
+            fi
+            if [ "$attempt" = '20' ]; then exit 1; fi
+            sleep 3
+          done
+          curl --fail --location -H 'Cache-Control: no-cache' "$package_url" --output /tmp/public-038.zip
+          echo 'b311d8233149ffc1c2076593fbe7c5b152938ac72cd2a1b6fdc2489fcc7e1e83  /tmp/public-038.zip' | sha256sum --check --strict
+          test "$(stat -c '%s' /tmp/public-038.zip)" = '1239280'
+          unzip -t /tmp/public-038.zip >/tmp/public-update-unzip-test.txt
