@@ -2,22 +2,22 @@
   "schemaVersion": 1,
   "channel": "stable",
   "release": {
-    "version": "0.3.7",
-    "minimumAutoUpdateVersion": "0.3.6",
-    "title": "小猪打板 0.3.7",
-    "publishedAtUtc": "2026-11-30T13:52:00Z",
+    "version": "0.3.8",
+    "minimumAutoUpdateVersion": "0.3.7",
+    "title": "小猪打板 0.3.8",
+    "publishedAtUtc": "2026-12-01T04:43:37Z",
     "releaseNotes": [
-      "修复部分网络环境中同一智能选股节点持续返回业务代码 307 的问题。",
-      "主节点返回 307 时自动切换东方财富备用正式节点，并刷新 fingerprint 与 timestamp。",
-      "备用节点恢复后将其记为后续分页和后续扫描轮次的首选节点。",
-      "两个正式节点均拒绝时执行有界失败，不返回空候选或不完整分页。",
-      "保留完整分页、总数矛盾、认证失败和其他业务代码的严格校验。"
+      "修复用户网络中两个东方财富智能选股节点持续返回业务代码 307 后整轮失败的问题。",
+      "双节点均被拒绝时自动打开东方财富官方网页会话；按网页提示完成验证后，当前扫描继续执行。",
+      "成功网页会话会在后续分页和扫描轮次中复用，减少重复验证。",
+      "网页会话使用独立 WebView2 本地目录，不记录 Cookie 值，也不修改同花顺 Cookie。",
+      "保留完整分页、失败不伪装为空候选、有限恢复和用户数据保护规则。"
     ],
     "package": {
-      "url": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.7/XiaoZhu.Daban-0.3.7-update-from-0.3.6.zip",
-      "sha256": "7668b890ee9f578ff2a1826d870c9fc026eaa7832699a28b46de79dc948463c9",
-      "size": 1218625,
-      "fileName": "XiaoZhu.Daban-0.3.7-update-from-0.3.6.zip"
+      "url": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.8/XiaoZhu.Daban-0.3.8-update-from-0.3.7.zip",
+      "sha256": "b311d8233149ffc1c2076593fbe7c5b152938ac72cd2a1b6fdc2489fcc7e1e83",
+      "size": 1239280,
+      "fileName": "XiaoZhu.Daban-0.3.8-update-from-0.3.7.zip"
     },
     "manualDownloadUrl": ""
   }
