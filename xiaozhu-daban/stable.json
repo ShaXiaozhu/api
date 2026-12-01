@@ -2,22 +2,23 @@
   "schemaVersion": 1,
   "channel": "stable",
   "release": {
-    "version": "0.3.8",
-    "minimumAutoUpdateVersion": "0.3.7",
-    "title": "小猪打板 0.3.8",
-    "publishedAtUtc": "2026-12-01T04:43:37Z",
+    "version": "0.3.9",
+    "minimumAutoUpdateVersion": "0.3.8",
+    "title": "小猪打板 0.3.9",
+    "publishedAtUtc": "2026-12-01T15:26:26Z",
     "releaseNotes": [
-      "修复用户网络中两个东方财富智能选股节点持续返回业务代码 307 后整轮失败的问题。",
-      "双节点均被拒绝时自动打开东方财富官方网页会话；按网页提示完成验证后，当前扫描继续执行。",
-      "成功网页会话会在后续分页和扫描轮次中复用，减少重复验证。",
-      "网页会话使用独立 WebView2 本地目录，不记录 Cookie 值，也不修改同花顺 Cookie。",
-      "保留完整分页、失败不伪装为空候选、有限恢复和用户数据保护规则。"
+      "新增必盈 API 辅助行情源，可在参数设置中启用、配置并检测连接。",
+      "补全缺失的最新价、涨跌幅、涨速及流通股本，展示换手率、量比、流通市值和行情时间。",
+      "双源价格偏差超过阈值时提示，并保留原行情价格；过期行情不会覆盖当前候选。",
+      "必盈证书支持环境变量优先及 Windows 当前用户加密保存，增加缓存、请求预算和异常回退。",
+      "修复升级后结果文件被过早删除的问题，保留升级与回滚记录供诊断。",
+      "保留东方财富筛选、浏览器验证恢复及同花顺自选管理。"
     ],
     "package": {
-      "url": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.8/XiaoZhu.Daban-0.3.8-update-from-0.3.7.zip",
-      "sha256": "b311d8233149ffc1c2076593fbe7c5b152938ac72cd2a1b6fdc2489fcc7e1e83",
-      "size": 1239280,
-      "fileName": "XiaoZhu.Daban-0.3.8-update-from-0.3.7.zip"
+      "url": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.9/XiaoZhu.Daban-0.3.9-update-from-0.3.8.zip",
+      "sha256": "ad2408a51482e3439afc7b78b36a651d7654fbbb5601555d842631ffdae6fd96",
+      "size": 1268397,
+      "fileName": "XiaoZhu.Daban-0.3.9-update-from-0.3.8.zip"
     },
     "manualDownloadUrl": ""
   }
