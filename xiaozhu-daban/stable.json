@@ -2,23 +2,20 @@
   "schemaVersion": 1,
   "channel": "stable",
   "release": {
-    "version": "0.3.11",
-    "minimumAutoUpdateVersion": "0.3.10",
-    "title": "小猪打板 0.3.11",
-    "publishedAtUtc": "2026-12-02T12:53:38Z",
+    "version": "0.3.12",
+    "minimumAutoUpdateVersion": "0.3.11",
+    "title": "小猪打板 0.3.12",
+    "publishedAtUtc": "2026-12-03T16:50:57.6586114+00:00",
     "releaseNotes": [
-      "修复手动扫描开启自动加入时，已入选且自选中不存在的股票没有提交加入的问题。",
-      "每轮按当前自选成员判断，已存在的股票跳过，避免重复调用加入接口。",
-      "修正历史移除记录对后续扫描的阻断，同时保留当前扫描期间手动移除的优先级。",
-      "区分自动加入成功、已存在、主动跳过和失败，不再把未发送请求显示为加入成功。",
-      "部分自选条目无法显示时，保留可确认成员并明确同步状态与原因。",
-      "保留行情缺失时的自选成员、Cookie 格式兼容、必盈辅助行情及用户配置。"
+      "加快批量候选和分钟行情的筛选，减少重复解析和内存分配。",
+      "修复未识别的淘汰原因在本轮详情和导出中漏计的问题。",
+      "修复极端日期换算北京时间时可能报错的问题。自动扫描失败后仍按既定间隔重试。"
     ],
     "package": {
-      "url": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.11/XiaoZhu.Daban-0.3.11-update-from-0.3.10.zip",
-      "sha256": "20d2fa189f3243d4732b72180acb170072efa77cdc4291293bea091fff521df1",
-      "size": 1311979,
-      "fileName": "XiaoZhu.Daban-0.3.11-update-from-0.3.10.zip"
+      "url": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.12/XiaoZhu.Daban-0.3.12-update-from-0.3.11.zip",
+      "sha256": "ac715fbb5340f81023a67f01f225ce2aa3a15fbfd78a9b77779fa6dfa7b0430b",
+      "size": 1313492,
+      "fileName": "XiaoZhu.Daban-0.3.12-update-from-0.3.11.zip"
     },
     "manualDownloadUrl": ""
   }
