@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "packageId": "com.shaxiaozhu.daban.preview",
-  "versionCode": 4,
-  "versionName": "0.3.15",
-  "size": 44493987,
-  "sha256": "9af5ba37fffdd3a359dcc679233aca3af5d2e0fe6869925ce186493541347b0f",
-  "notes": "新增上涨/下跌、涨停/跌停和旧版情绪指标日内走势图。触摸查看逐轮读数，可设置保存天数、按日期选择删除。"
+  "versionCode": 6,
+  "versionName": "0.3.16",
+  "size": 44502179,
+  "sha256": "f8c219bc90bd6717d924170f74e1651373524a4eeea36096c89c8446cadfec80",
+  "notes": "修复更新停在准备安装包。新版显示进度，并在停滞时切换下载源。旧版若已卡住，请取消，从 github.com/ShaXiaozhu/api/releases 下载 XiaoZhu.Daban.apk 并覆盖安装，可保留本机数据。"
 }
