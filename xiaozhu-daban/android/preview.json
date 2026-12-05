@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "packageId": "com.shaxiaozhu.daban.preview",
+  "versionCode": 4,
+  "versionName": "0.3.15",
+  "size": 44493987,
+  "sha256": "9af5ba37fffdd3a359dcc679233aca3af5d2e0fe6869925ce186493541347b0f",
+  "notes": "新增上涨/下跌、涨停/跌停和旧版情绪指标日内走势图。触摸查看逐轮读数，可设置保存天数、按日期选择删除。"
+}

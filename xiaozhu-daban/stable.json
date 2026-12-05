@@ -2,21 +2,21 @@
   "schemaVersion": 1,
   "channel": "stable",
   "release": {
-    "version": "0.3.12",
-    "minimumAutoUpdateVersion": "0.3.11",
-    "title": "小猪打板 0.3.12",
-    "publishedAtUtc": "2026-12-03T16:50:57.6586114+00:00",
+    "version": "0.3.15",
+    "minimumAutoUpdateVersion": "0.3.12",
+    "title": "小猪打板 0.3.15",
+    "publishedAtUtc": "2026-12-05T03:35:52.007042+00:00",
     "releaseNotes": [
-      "加快批量候选和分钟行情的筛选，减少重复解析和内存分配。",
-      "修复未识别的淘汰原因在本轮详情和导出中漏计的问题。",
-      "修复极端日期换算北京时间时可能报错的问题。自动扫描失败后仍按既定间隔重试。"
+      "每轮扫描保存上涨家数、下跌家数、涨停数、跌停数和旧版情绪指标。",
+      "点击工作台指标按日期查看走势图，移动鼠标可读出扫描时间和数值。",
+      "走势默认永久保存在本机，可在设置中调整保存天数，也可手动删除选中的记录。"
     ],
     "package": {
-      "url": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.12/XiaoZhu.Daban-0.3.12-update-from-0.3.11.zip",
-      "sha256": "ac715fbb5340f81023a67f01f225ce2aa3a15fbfd78a9b77779fa6dfa7b0430b",
-      "size": 1313492,
-      "fileName": "XiaoZhu.Daban-0.3.12-update-from-0.3.11.zip"
+      "url": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.15/XiaoZhu.Daban-0.3.15-update-from-0.3.12.zip",
+      "sha256": "549551f08a22356a245d885ee1dff1733c6b3735642176453508591090da1051",
+      "size": 1337623,
+      "fileName": "XiaoZhu.Daban-0.3.15-update-from-0.3.12.zip"
     },
-    "manualDownloadUrl": ""
+    "manualDownloadUrl": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.15/XiaoZhu.Daban-0.3.15-win-x64.zip"
   }
 }
