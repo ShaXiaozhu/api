@@ -1,11 +1,14 @@
 # 小猪打板公开更新通道
 
-此目录提供“小猪打板”桌面程序的公开稳定版清单与升级包，不包含私有源码或账号凭据。
+Windows 稳定版和 Android 预览版当前均为 **0.3.15**。本版新增三组日内走势图，按扫描时间查看上涨与下跌、涨停与跌停以及旧版情绪指标。[完整安装包与更新说明](https://github.com/ShaXiaozhu/api/releases/tag/xiaozhu-daban-v0.3.15)
 
-- 固定稳定通道：`stable.json`
-- 客户端地址：`https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/stable.json`
-- 升级包位于 `releases/<版本>/`。
-- 客户端只接受允许列表内的 HTTPS 地址，并校验下载大小、整包 SHA-256 及包内逐文件 SHA-256。
-- 可自动升级的最低版本由清单中的 `minimumAutoUpdateVersion` 指定；更早版本请使用完整运行包。
+| 平台 | 更新方式 | 客户端使用的清单 |
+| --- | --- | --- |
+| Windows | 0.3.12 点击「检查更新」可安装差异包。0.3.11 可在更新窗口点击「打开下载页面」取得完整 ZIP。 | [Windows 稳定版](stable.json) |
+| Android 预览版 | 0.3.13 起可在「设置 → 检查更新」下载 APK，由系统确认安装。0.3.12 首次升级请手动下载并覆盖安装 APK。 | [Android 预览版](android/preview.json) |
 
-发布顺序：先完成冻结源码、构建、原生验收和升级/回滚测试，再上传升级包并核对公开下载大小与 SHA-256；随后切换 `stable.json`，从公开地址重新下载验包，并用真实上一稳定版客户端完成检查、下载、安装与重启验收。全部通过后才能记录正式发布；任一步失败应恢复上一份已验证的稳定清单并保留失败证据。
+Windows 安装包保存在 `releases/<版本>/`。Windows 客户端校验 HTTPS 地址、下载大小、压缩包与包内文件的 SHA-256。清单中的 `minimumAutoUpdateVersion` 指定差异包支持的最低版本。
+
+Android APK 保存在 `android/preview/<versionCode>/XiaoZhu.Daban.apk`。手机客户端先核对大小和 SHA-256，安装前核对包名、签名与版本号。
+
+发布时先上传已通过验收的版本化安装包并核对公开下载，再切换对应清单。发布后使用实际旧客户端验证检查、下载和安装，记录验收结果。若公开包校验或安装失败，恢复受影响通道上一份通过验证的清单。
