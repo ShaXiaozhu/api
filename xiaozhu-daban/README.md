@@ -1,11 +1,11 @@
 # 小猪打板公开更新通道
 
-Windows 稳定版和 Android 预览版当前均为 **0.3.15**。本版新增三组日内走势图，按扫描时间查看上涨与下跌、涨停与跌停以及旧版情绪指标。[完整安装包与更新说明](https://github.com/ShaXiaozhu/api/releases/tag/xiaozhu-daban-v0.3.15)
+Windows 稳定版和 Android 预览版当前均为 **0.3.16**。本版修复 Android 更新时长时间停留在准备安装包的问题，以及 Windows 重复点击行情指标打开多个走势窗口的问题。[完整安装包与更新说明](https://github.com/ShaXiaozhu/api/releases/tag/xiaozhu-daban-v0.3.16)
 
 | 平台 | 更新方式 | 客户端使用的清单 |
 | --- | --- | --- |
-| Windows | 0.3.12 点击「检查更新」可安装差异包。0.3.11 可在更新窗口点击「打开下载页面」取得完整 ZIP。 | [Windows 稳定版](stable.json) |
-| Android 预览版 | 0.3.13 起可在「设置 → 检查更新」下载 APK，由系统确认安装。0.3.12 首次升级请手动下载并覆盖安装 APK。 | [Android 预览版](android/preview.json) |
+| Windows | 0.3.15 点击「检查更新」可安装差异包。更早版本可在更新窗口点击「打开下载页面」取得完整 ZIP。 | [Windows 稳定版](stable.json) |
+| Android 预览版 | 0.3.13 起可在「设置 → 检查更新」下载 APK，由系统确认安装。如果旧版停在「正在准备并验证安装包」，请取消后从公开发布页下载同签名 APK，打开文件覆盖安装。0.3.12 首次升级也可使用这个方式。 | [Android 预览版](android/preview.json) |
 
 Windows 安装包保存在 `releases/<版本>/`。Windows 客户端校验 HTTPS 地址、下载大小、压缩包与包内文件的 SHA-256。清单中的 `minimumAutoUpdateVersion` 指定差异包支持的最低版本。
 
