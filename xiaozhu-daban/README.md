@@ -1,6 +1,6 @@
 # 小猪打板公开更新通道
 
-Android 预览版 **0.3.18** 改善扫描时工作台与自选切页的响应，补齐名单、市场涨跌统计及个股分时行情。Windows 稳定版为 **0.3.16**。[下载 Android APK](https://github.com/ShaXiaozhu/api/releases/download/xiaozhu-daban-v0.3.18/XiaoZhu.Daban.apk) · [下载 Windows 完整包](https://github.com/ShaXiaozhu/api/releases/tag/xiaozhu-daban-v0.3.16)
+Android 预览版 **0.3.19** 新增自动扫描省电模式，锁屏或退到后台会延长间隔，休市、断网时暂停联网。Windows 稳定版为 **0.3.16**。[下载 Android APK](https://github.com/ShaXiaozhu/api/releases/download/xiaozhu-daban-v0.3.19/XiaoZhu.Daban.apk) · [下载 Windows 完整包](https://github.com/ShaXiaozhu/api/releases/tag/xiaozhu-daban-v0.3.16)
 
 | 平台 | 更新方式 | 客户端使用的清单 |
 | --- | --- | --- |

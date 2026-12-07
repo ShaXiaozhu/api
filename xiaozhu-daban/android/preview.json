@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "packageId": "com.shaxiaozhu.daban.preview",
-  "versionCode": 9,
-  "versionName": "0.3.18",
-  "size": 44534947,
-  "sha256": "370ae03b447b182b084ee6a64988ff985d2bccb309d5acfc63ba0867e2f753f7",
-  "notes": "扫描与自选切页时保留页面和名单，行情分批返回时就地更新。包含涨跌统计、个股分时备用源与自选核对修复。"
+  "versionCode": 10,
+  "versionName": "0.3.19",
+  "size": 44543139,
+  "sha256": "b2d9cdabac7b8bc32cf2c7f44d272b7df2df5772de5d88a1186b1c66c6f41110",
+  "notes": "新增自动扫描省电模式。锁屏、后台与系统省电时减少联网，休市等到开盘、断网等到恢复；手动扫描仍可立即使用。"
 }
