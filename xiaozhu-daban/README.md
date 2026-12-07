@@ -1,6 +1,6 @@
 # 小猪打板公开更新通道
 
-Windows 稳定版和 Android 预览版当前均为 **0.3.16**。本版修复 Android 更新时长时间停留在准备安装包的问题，以及 Windows 重复点击行情指标打开多个走势窗口的问题。[完整安装包与更新说明](https://github.com/ShaXiaozhu/api/releases/tag/xiaozhu-daban-v0.3.16)
+Android 预览版 **0.3.17** 修复自选核对卡顿、名单缺项及涨跌统计和个股分时获取失败。Windows 稳定版为 **0.3.16**。[下载 Android APK](https://github.com/ShaXiaozhu/api/releases/download/xiaozhu-daban-v0.3.17/XiaoZhu.Daban.apk) · [下载 Windows 完整包](https://github.com/ShaXiaozhu/api/releases/tag/xiaozhu-daban-v0.3.16)
 
 | 平台 | 更新方式 | 客户端使用的清单 |
 | --- | --- | --- |

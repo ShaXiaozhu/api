@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "packageId": "com.shaxiaozhu.daban.preview",
-  "versionCode": 6,
-  "versionName": "0.3.16",
-  "size": 44502179,
-  "sha256": "f8c219bc90bd6717d924170f74e1651373524a4eeea36096c89c8446cadfec80",
-  "notes": "修复更新停在准备安装包。新版显示进度，并在停滞时切换下载源。旧版若已卡住，请取消，从 github.com/ShaXiaozhu/api/releases 下载 XiaoZhu.Daban.apk 并覆盖安装，可保留本机数据。"
+  "versionCode": 8,
+  "versionName": "0.3.17",
+  "size": 44530851,
+  "sha256": "824f0da9ae108e98f33596870bd9188621eb7a3718f29f41fab49fd40f33e36a",
+  "notes": "修复扫描核对自选卡顿和列表缺项，新增市场涨跌统计与个股分时备用行情源。"
 }
