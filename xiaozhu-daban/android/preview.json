@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "packageId": "com.shaxiaozhu.daban.preview",
-  "versionCode": 8,
-  "versionName": "0.3.17",
-  "size": 44530851,
-  "sha256": "824f0da9ae108e98f33596870bd9188621eb7a3718f29f41fab49fd40f33e36a",
-  "notes": "修复扫描核对自选卡顿和列表缺项，新增市场涨跌统计与个股分时备用行情源。"
+  "versionCode": 9,
+  "versionName": "0.3.18",
+  "size": 44534947,
+  "sha256": "370ae03b447b182b084ee6a64988ff985d2bccb309d5acfc63ba0867e2f753f7",
+  "notes": "扫描与自选切页时保留页面和名单，行情分批返回时就地更新。包含涨跌统计、个股分时备用源与自选核对修复。"
 }
