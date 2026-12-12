@@ -1,6 +1,6 @@
 # 小猪打板公开更新通道
 
-Android 预览版 **0.3.20** 修复自动扫描时涨跌统计缺失，支持扫描中移出自选并防止自动加回。Windows 稳定版为 **0.3.16**。[下载 Android APK](https://github.com/ShaXiaozhu/api/releases/download/xiaozhu-daban-v0.3.20/XiaoZhu.Daban.apk) · [下载 Windows 完整包](https://github.com/ShaXiaozhu/api/releases/tag/xiaozhu-daban-v0.3.16)
+Android 预览版 **0.3.21** 支持在「工作台 → 热点」点选题材，直接加入排除列表。自动扫描从下轮生效，重启后保留。Windows 稳定版为 **0.3.16**。[下载 Android APK](https://github.com/ShaXiaozhu/api/releases/download/xiaozhu-daban-v0.3.21/XiaoZhu.Daban.apk) · [下载 Windows 完整包](https://github.com/ShaXiaozhu/api/releases/tag/xiaozhu-daban-v0.3.16)
 
 | 平台 | 更新方式 | 客户端使用的清单 |
 | --- | --- | --- |

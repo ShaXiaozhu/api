@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "packageId": "com.shaxiaozhu.daban.preview",
-  "versionCode": 11,
-  "versionName": "0.3.20",
-  "size": 44551331,
-  "sha256": "b73066ffbd2c71b616fd0cfa0774f005d1bcb9a5922ee2cfa1246e73bbdd5e90",
-  "notes": "自动扫描遇到涨跌统计缺失时会切换行情源，仍失败时标明当天上次有效数据和原时间。扫描中可点选自选股票移出，本次连续扫描不会自动加回。"
+  "versionCode": 12,
+  "versionName": "0.3.21",
+  "size": 44555427,
+  "sha256": "1241a781608cc47e30589da67e3aec839f6cbf4c80867f88a57702362bc411a4",
+  "notes": "在工作台点开「热点」，点选题材并选择「加入排除题材列表」。不用停止自动扫描，下轮起生效，重启后保留。题材强度榜及备用来源也会遵守排除列表。"
 }
