@@ -2,21 +2,21 @@
   "schemaVersion": 1,
   "channel": "stable",
   "release": {
-    "version": "0.3.16",
-    "minimumAutoUpdateVersion": "0.3.15",
-    "title": "小猪打板 0.3.16",
-    "publishedAtUtc": "2026-12-05T04:45:27.000117+00:00",
+    "version": "0.3.22",
+    "minimumAutoUpdateVersion": "0.3.16",
+    "title": "小猪打板 0.3.22",
+    "publishedAtUtc": "2026-12-12T07:43:35.7043785+00:00",
     "releaseNotes": [
-      "修复连续点击上涨、下跌、涨跌停和旧版情绪时重复打开走势窗口。",
-      "同一窗口切换指标时保留当前日期和数据来源，最小化后点击指标可以恢复窗口。",
-      "Android 预览版同时修复更新长时间停在准备安装包的问题。"
+      "在热点列表中点选题材即可加入排除列表，自动扫描下一轮生效。",
+      "扫描时可以移出自选，本次连续扫描不会自动加回。",
+      "改进行情备用来源和自动扫描节能设置。"
     ],
     "package": {
-      "url": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.16/XiaoZhu.Daban-0.3.16-update-from-0.3.15.zip",
-      "sha256": "cf462b561d1d0011d0f570f8809771d93aa5fbf596a08101af5ebc4818822424",
-      "size": 1339208,
-      "fileName": "XiaoZhu.Daban-0.3.16-update-from-0.3.15.zip"
+      "url": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.22/XiaoZhu.Daban-0.3.22-update-from-0.3.16.zip",
+      "sha256": "a9fdc01cc00b3d610707b61af020c4409930b4b5331ae67e2dfa9fb8f89903ec",
+      "size": 1386253,
+      "fileName": "XiaoZhu.Daban-0.3.22-update-from-0.3.16.zip"
     },
-    "manualDownloadUrl": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.16/XiaoZhu.Daban-0.3.16-win-x64.zip"
+    "manualDownloadUrl": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.22/XiaoZhu.Daban-0.3.22-win-x64.zip"
   }
 }
