@@ -2,21 +2,21 @@
   "schemaVersion": 1,
   "channel": "stable",
   "release": {
-    "version": "0.3.22",
-    "minimumAutoUpdateVersion": "0.3.16",
-    "title": "小猪打板 0.3.22",
-    "publishedAtUtc": "2026-12-12T07:43:35.7043785+00:00",
+    "version": "0.3.23",
+    "minimumAutoUpdateVersion": "0.3.22",
+    "title": "小猪打板 0.3.23",
+    "publishedAtUtc": "2026-12-15T03:32:33.0613071+00:00",
     "releaseNotes": [
-      "在热点列表中点选题材即可加入排除列表，自动扫描下一轮生效。",
-      "扫描时可以移出自选，本次连续扫描不会自动加回。",
-      "改进行情备用来源和自动扫描节能设置。"
+      "上涨、下跌家数，涨停、跌停数及情绪指标走势跨过缺失记录连续绘制。",
+      "每条曲线按原时间连接前后有效点，历史记录也可直接查看。",
+      "缺失值保留为空，鼠标查看时仍显示原始数据。"
     ],
     "package": {
-      "url": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.22/XiaoZhu.Daban-0.3.22-update-from-0.3.16.zip",
-      "sha256": "a9fdc01cc00b3d610707b61af020c4409930b4b5331ae67e2dfa9fb8f89903ec",
-      "size": 1386253,
-      "fileName": "XiaoZhu.Daban-0.3.22-update-from-0.3.16.zip"
+      "url": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.23/XiaoZhu.Daban-0.3.23-update-from-0.3.22.zip",
+      "sha256": "a1548d321c9797689e9cd2064f1ac1f773ad914e3ac2ca1ad6c7619b56978930",
+      "size": 1385531,
+      "fileName": "XiaoZhu.Daban-0.3.23-update-from-0.3.22.zip"
     },
-    "manualDownloadUrl": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.22/XiaoZhu.Daban-0.3.22-win-x64.zip"
+    "manualDownloadUrl": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.23/XiaoZhu.Daban-0.3.23-win-x64.zip"
   }
 }

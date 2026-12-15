@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "packageId": "com.shaxiaozhu.daban.preview",
-  "versionCode": 12,
-  "versionName": "0.3.21",
-  "size": 44555427,
-  "sha256": "1241a781608cc47e30589da67e3aec839f6cbf4c80867f88a57702362bc411a4",
-  "notes": "在工作台点开「热点」，点选题材并选择「加入排除题材列表」。不用停止自动扫描，下轮起生效，重启后保留。题材强度榜及备用来源也会遵守排除列表。"
+  "versionCode": 13,
+  "versionName": "0.3.23",
+  "size": 44563619,
+  "sha256": "dfb9b9ec31b46d467d8afefe4c07feacac859e000f9c98af140633ecb9d596d8",
+  "notes": "上涨家数、下跌家数、涨停数、跌停数和旧版情绪指标的走势会跨过空值，按真实时间连接前后有效点。历史记录也会自动连线。查看缺失时刻仍显示「—」。"
 }
