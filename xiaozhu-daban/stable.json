@@ -2,21 +2,21 @@
   "schemaVersion": 1,
   "channel": "stable",
   "release": {
-    "version": "0.3.23",
-    "minimumAutoUpdateVersion": "0.3.22",
-    "title": "小猪打板 0.3.23",
-    "publishedAtUtc": "2026-12-15T03:32:33.0613071+00:00",
+    "version": "0.3.24",
+    "minimumAutoUpdateVersion": "0.3.23",
+    "title": "小猪打板 0.3.24",
+    "publishedAtUtc": "2026-12-29T05:16:13.247906+00:00",
     "releaseNotes": [
-      "上涨、下跌家数，涨停、跌停数及情绪指标走势跨过缺失记录连续绘制。",
-      "每条曲线按原时间连接前后有效点，历史记录也可直接查看。",
-      "缺失值保留为空，鼠标查看时仍显示原始数据。"
+      "同花顺请求异常或盘中涨跌统计过期时，本轮自动切换来源。",
+      "适配乐咕新版页面，保留原始行情时间，修复两市成交额跳转。",
+      "更新沪深交易日历至 2027 年，午休期间保留上午行情时间。"
     ],
     "package": {
-      "url": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.23/XiaoZhu.Daban-0.3.23-update-from-0.3.22.zip",
-      "sha256": "a1548d321c9797689e9cd2064f1ac1f773ad914e3ac2ca1ad6c7619b56978930",
-      "size": 1385531,
-      "fileName": "XiaoZhu.Daban-0.3.23-update-from-0.3.22.zip"
+      "url": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.24/XiaoZhu.Daban-0.3.24-update-from-0.3.23.zip",
+      "sha256": "5fe1fc59d94bdb39d3e19a3a04f9479f4119b2617d05610d11402083681a3793",
+      "size": 1373523,
+      "fileName": "XiaoZhu.Daban-0.3.24-update-from-0.3.23.zip"
     },
-    "manualDownloadUrl": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.23/XiaoZhu.Daban-0.3.23-win-x64.zip"
+    "manualDownloadUrl": "https://raw.githubusercontent.com/ShaXiaozhu/api/main/xiaozhu-daban/releases/0.3.24/XiaoZhu.Daban-0.3.24-win-x64.zip"
   }
 }
