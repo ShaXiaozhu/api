@@ -1,4 +1,4 @@
-name: Verify read-only market scans at lunch with Windows 0.3.24
+name: Continuous intraday market scans with Windows 0.3.24
 on:
   push:
     branches: [delivery/xiaozhu-daban-0.3.24-windows]
@@ -17,7 +17,7 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          ROUNDS: '1'
+          ROUNDS: '5'
         run: |
           $ErrorActionPreference = 'Stop'
           $ProgressPreference = 'SilentlyContinue'
@@ -61,7 +61,7 @@ jobs:
               var scan = new ScanCoordinator(client, marketObserved: (at, replay, m) => {
                   Log(new { mode, at, open = TradingSchedule.IsOpen(at), replay, m.BreadthAt, m.BreadthSource,
                       m.Advancers, m.Decliners, m.LimitUps, m.LimitDowns, m.TotalTurnoverYuan, m.MaximumConsecutiveLimitUps, m.Warnings });
-                  if (!replay && m.HasCompleteBreadth() && m.BreadthAt is {} time && (last == null || time >= last))
+                  if (TradingSchedule.IsOpen(at) && m.TotalTurnoverYuan > 0 && m.MaximumConsecutiveLimitUps.HasValue && !replay && m.HasCompleteBreadth() && m.BreadthAt is {} time && (last == null || time >= last))
                   {
                       reported++;
                       last = time;
@@ -76,7 +76,7 @@ jobs:
                       var result = await scan.RunOnceAsync(settings, cancellationToken: limit.Token);
                       bool ok = result.Themes.Count > 0 && reported == round && result.Market.HasCompleteBreadth() && !result.IsReplay;
                       Log(new { mode, round, ok, themes = result.Themes.Count, quotes = result.Themes.Count(t => t.TurnoverYuan.HasValue), selections = result.Selections.Count,
-                         rejections = result.Rejections.Count, result.MinuteRequestCount, warnings = result.Warnings.Count });
+                         rejections = result.Rejections.Count, result.MinuteRequestCount, warnings = result.Warnings.Count, watchlistNotice = result.Warnings.Count(w => w.Contains("自选")) });
                       if (ok) passed++;
                   }
                   catch (Exception ex)
