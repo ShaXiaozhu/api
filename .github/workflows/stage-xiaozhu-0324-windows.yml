@@ -1,0 +1,47 @@
+name: Store verified 0.3.24 Windows installers
+on:
+  push:
+    branches: [delivery/xiaozhu-daban-0.3.24-windows]
+    paths: ['.github/workflows/stage-xiaozhu-0324-windows.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /xiaozhu-daban/stable.json
+            /xiaozhu-daban/releases/0.3.24/
+      - name: Verify release checks and stage the exact files without changing the live manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 52447580917 52453132470 52453930917; do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq .conclusion)" = success
+          done
+          test "$(jq -r .release.version xiaozhu-daban/stable.json)" = 0.3.23
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/501848242" --jq .draft)" = true
+          path=xiaozhu-daban/releases/0.3.24
+          mkdir -p "$path"
+          gh release download xiaozhu-daban-v0.3.24 --pattern '*.zip' --dir "$RUNNER_TEMP/verified"
+          (
+            cd "$RUNNER_TEMP/verified"
+            echo "d419ec51c71efe97700901399bc1c539adcda5ed8a975f04c8f836ea0981815b  XiaoZhu.Daban-0.3.24-win-x64.zip" | sha256sum -c -
+            echo "5fe1fc59d94bdb39d3e19a3a04f9479f4119b2617d05610d11402083681a3793  XiaoZhu.Daban-0.3.24-update-from-0.3.23.zip" | sha256sum -c -
+          )
+          for file in XiaoZhu.Daban-0.3.24-win-x64.zip XiaoZhu.Daban-0.3.24-update-from-0.3.23.zip; do
+            if test -f "$path/$file"; then cmp "$path/$file" "$RUNNER_TEMP/verified/$file"; else cp "$RUNNER_TEMP/verified/$file" "$path/$file"; fi
+          done
+          git add -- "$path"
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Store verified 0.3.24 Windows installers for market data recovery'
+            git push origin HEAD:refs/heads/main
+          fi
+          git rev-parse HEAD
