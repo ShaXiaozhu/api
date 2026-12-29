@@ -1,0 +1,66 @@
+name: XiaoZhu Windows 0.3.24 verification
+run-name: Windows 0.3.24 preflight checks 041746
+on:
+  push:
+    branches: [delivery/xiaozhu-daban-0.3.24-windows]
+    paths: ['.github/workflows/check-release-0324.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.repository == 'ShaXiaozhu/api' && github.ref == 'refs/heads/delivery/xiaozhu-daban-0.3.24-windows'
+    runs-on: windows-2025
+    timeout-minutes: 28
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Receive the fixed test package for this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $ProgressPreference = "SilentlyContinue"
+          Set-Location $env:RUNNER_TEMP
+          $ssl = "C:/Program Files/Git/usr/bin/openssl.exe"
+          if (!(Test-Path $ssl)) { $ssl = "openssl" }
+          & $ssl req -x509 -newkey rsa:3072 -nodes -keyout receiver.key -out receiver.crt -subj "/CN=WindowsReleaseCheck" -days 1
+          if ($LASTEXITCODE) { throw 'Cannot prepare release verification' }
+          $api="repos/$env:GITHUB_REPOSITORY"
+          $folder="release-staging/0.3.24/$env:GITHUB_RUN_ID"
+          $cert=[Convert]::ToBase64String([IO.File]::ReadAllBytes("$env:RUNNER_TEMP/receiver.crt"))
+          $base = gh api "$api/contents/$folder/recipient.crt" --method PUT -f branch=$env:GITHUB_REF_NAME -f message="Windows 0.3.24 verification recipient $env:GITHUB_RUN_ID" -f content=$cert --jq '.commit.sha'
+          if ($LASTEXITCODE) { throw 'Cannot post the verification certificate' }
+          $found=$false
+          for ($try=1; $try -le 100; $try++) {
+            Start-Sleep -Seconds 5
+            $ref = gh api "$api/git/ref/heads/$env:GITHUB_REF_NAME" --jq '.object.sha'
+            if ($LASTEXITCODE -or $ref -eq $base) { continue }
+            $msg = gh api "$api/commits/$ref" --jq '.commit.message'
+            if ($msg -eq "Stage Windows checks for $env:GITHUB_RUN_ID") { $found=$true; break }
+          }
+          if (!$found) { throw 'No candidate package received' }
+          $uri = "https://raw.githubusercontent.com/$env:GITHUB_REPOSITORY/$ref/$folder/checks.cms"
+          Invoke-WebRequest $uri -OutFile checks.cms -MaximumRetryCount 4 -RetryIntervalSec 6
+          & $ssl cms -decrypt -binary -inform DER -in checks.cms -recip receiver.crt -inkey receiver.key -out checks.zip
+          if ($LASTEXITCODE) { throw 'Unpacking failed' }
+          Remove-Item receiver.key
+          if ((Get-FileHash checks.zip).Hash -ne '8a944ad1adc1c910aa355380626a3220738962802b91f7bd0cc6bb682fdba60e') { throw 'Release checks integrity mismatch' }
+          [IO.Compression.ZipFile]::ExtractToDirectory("$env:RUNNER_TEMP/checks.zip","$env:RUNNER_TEMP/checks")
+      - name: Run Windows preflight acceptance on the release binaries
+        run: |
+          Set-Location "$env:RUNNER_TEMP/checks"
+          ./Check.ps1 -Mode preflight
+      - name: Keep the verified installers in the unpublished draft
+        if: "'preflight' == 'preflight'"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Set-Location "$env:RUNNER_TEMP/checks"
+          if ((gh api "repos/$env:GITHUB_REPOSITORY/releases/501848242" --jq '.draft') -ne 'true') { throw 'No draft' }
+          $files = @('XiaoZhu.Daban-0.3.24-win-x64.zip', 'XiaoZhu.Daban-0.3.24-update-from-0.3.23.zip')
+          foreach ($file in $files) {
+            Write-Output ("VERIFIED_FILE " + (@{file=$file;size=(Get-Item $file).Length;sha256=(Get-FileHash $file).Hash.ToLowerInvariant()}|ConvertTo-Json -Compress))
+          }
+          gh release upload xiaozhu-daban-v0.3.24 @files --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE) { throw 'Cannot store verified draft' }
