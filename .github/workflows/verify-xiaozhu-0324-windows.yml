@@ -1,27 +1,33 @@
-name: Windows update baseline for 0.3.24
+name: Verify read-only market scans at lunch with Windows 0.3.24
 on:
   push:
     branches: [delivery/xiaozhu-daban-0.3.24-windows]
     paths: ['.github/workflows/verify-xiaozhu-0324-windows.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
-  baseline:
+  market:
     runs-on: windows-2025
-    timeout-minutes: 8
+    timeout-minutes: 19
     steps:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
         with:
           dotnet-version: '10.0.404'
-      - name: Verify previous published runtime and read-only market access
+      - name: Verify the tested application, run both scanners without a user account
         shell: pwsh
         env:
+          GH_TOKEN: ${{ github.token }}
           ROUNDS: '1'
         run: |
           $ErrorActionPreference = 'Stop'
           $ProgressPreference = 'SilentlyContinue'
-          Invoke-WebRequest 'https://github.com/ShaXiaozhu/api/releases/download/xiaozhu-daban-v0.3.23/XiaoZhu.Daban-0.3.23-win-x64.zip' -OutFile app.zip
-          if ((Get-FileHash app.zip).Hash -ne '921f3a4750fdec5e36e2a69675aacbd17195953246143b90bf29bd2ce0f90c21') { throw 'Old installer hash mismatch' }
+          # The runner uses the repository token only to fetch the unpublished installer.
+          $release = gh api "repos/$env:GITHUB_REPOSITORY/releases/501848242" | ConvertFrom-Json
+          if (!$release.draft) { throw 'Draft expected' }
+          gh release download xiaozhu-daban-v0.3.24 --repo $env:GITHUB_REPOSITORY --pattern 'XiaoZhu.Daban-0.3.24-win-x64.zip' --output app.zip
+          if ($LASTEXITCODE) { throw 'Windows package unavailable' }
+          Remove-Item Env:GH_TOKEN
+          if ((Get-FileHash app.zip).Hash -ne 'd419ec51c71efe97700901399bc1c539adcda5ed8a975f04c8f836ea0981815b') { throw 'Tested package hash mismatch' }
           Expand-Archive app.zip -DestinationPath app
           New-Item -ItemType Directory -Path probe | Out-Null
           @'
@@ -63,13 +69,13 @@ jobs:
               });
               for (var round = 1; round <= rounds; round++)
               {
-                  if (round > 1) await Task.Delay(TimeSpan.FromSeconds(32));
+                  if (round > 1) await Task.Delay(TimeSpan.FromSeconds(40));
                   using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(65));
                   try
                   {
                       var result = await scan.RunOnceAsync(settings, cancellationToken: limit.Token);
                       bool ok = result.Themes.Count > 0 && reported == round && result.Market.HasCompleteBreadth() && !result.IsReplay;
-                      Log(new { mode, round, ok, themes = result.Themes.Count, selections = result.Selections.Count,
+                      Log(new { mode, round, ok, themes = result.Themes.Count, quotes = result.Themes.Count(t => t.TurnoverYuan.HasValue), selections = result.Selections.Count,
                          rejections = result.Rejections.Count, result.MinuteRequestCount, warnings = result.Warnings.Count });
                       if (ok) passed++;
                   }
@@ -84,4 +90,4 @@ jobs:
           return passed == 2 * rounds ? 0 : 1;
           '@ | Set-Content probe/Probe.cs
           dotnet run --project probe/Probe.csproj -c Release
-          if ($LASTEXITCODE) { throw 'Baseline scan did not finish' }
+          if ($LASTEXITCODE) { throw 'Incomplete intraday scans' }
