@@ -1,0 +1,87 @@
+name: Windows update baseline for 0.3.24
+on:
+  push:
+    branches: [delivery/xiaozhu-daban-0.3.24-windows]
+    paths: ['.github/workflows/verify-xiaozhu-0324-windows.yml']
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: '10.0.404'
+      - name: Verify previous published runtime and read-only market access
+        shell: pwsh
+        env:
+          ROUNDS: '1'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          Invoke-WebRequest 'https://github.com/ShaXiaozhu/api/releases/download/xiaozhu-daban-v0.3.23/XiaoZhu.Daban-0.3.23-win-x64.zip' -OutFile app.zip
+          if ((Get-FileHash app.zip).Hash -ne '921f3a4750fdec5e36e2a69675aacbd17195953246143b90bf29bd2ce0f90c21') { throw 'Old installer hash mismatch' }
+          Expand-Archive app.zip -DestinationPath app
+          New-Item -ItemType Directory -Path probe | Out-Null
+          @'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+            <ItemGroup>
+              <Compile Include="Probe.cs"/>
+              <Reference Include="Daban.Core"><HintPath>../app/Daban.Core.dll</HintPath></Reference>
+              <Reference Include="Acornima"><HintPath>../app/Acornima.dll</HintPath></Reference>
+              <Reference Include="Jint"><HintPath>../app/Jint.dll</HintPath></Reference>
+            </ItemGroup>
+          </Project>
+          '@ | Set-Content probe/Probe.csproj
+          @'
+          using Daban.Core;
+          using System.Text.Json;
+          using System.Text.Encodings.Web;
+
+          var json = new JsonSerializerOptions { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
+          void Log(object row) => Console.WriteLine("LIVE_SCAN " + JsonSerializer.Serialize(row, json));
+          int rounds = int.Parse(Environment.GetEnvironmentVariable("ROUNDS")!);
+          int passed = 0;
+          var settings = LegacyDefaults.CreateScannerSettings() with { AutoSyncWatchlist = false };
+          foreach (bool mobile in new[] { false, true })
+          {
+              var mode = mobile ? "Android" : "Windows";
+              using var client = new MarketDataClient(new NetworkSettings { RequestTimeoutSeconds = 10, MaxRetries = 0 },
+                  new CookieSecrets(), mobile: mobile, desktop: !mobile);
+              DateTimeOffset? last = null;
+              int reported = 0;
+              var scan = new ScanCoordinator(client, marketObserved: (at, replay, m) => {
+                  Log(new { mode, at, open = TradingSchedule.IsOpen(at), replay, m.BreadthAt, m.BreadthSource,
+                      m.Advancers, m.Decliners, m.LimitUps, m.LimitDowns, m.TotalTurnoverYuan, m.MaximumConsecutiveLimitUps, m.Warnings });
+                  if (!replay && m.HasCompleteBreadth() && m.BreadthAt is {} time && (last == null || time >= last))
+                  {
+                      reported++;
+                      last = time;
+                  }
+              });
+              for (var round = 1; round <= rounds; round++)
+              {
+                  if (round > 1) await Task.Delay(TimeSpan.FromSeconds(32));
+                  using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(65));
+                  try
+                  {
+                      var result = await scan.RunOnceAsync(settings, cancellationToken: limit.Token);
+                      bool ok = result.Themes.Count > 0 && reported == round && result.Market.HasCompleteBreadth() && !result.IsReplay;
+                      Log(new { mode, round, ok, themes = result.Themes.Count, selections = result.Selections.Count,
+                         rejections = result.Rejections.Count, result.MinuteRequestCount, warnings = result.Warnings.Count });
+                      if (ok) passed++;
+                  }
+                  catch (Exception ex)
+                  {
+                      Log(new { mode, round, ok = false, error = ex.GetType().Name, stage = (ex as ScanStageException)?.Stage,
+                         reason = ex.Message.Length <= 180 ? ex.Message : "Unexpected provider response" });
+                  }
+              }
+          }
+          Log(new { passed, total = 2 * rounds });
+          return passed == 2 * rounds ? 0 : 1;
+          '@ | Set-Content probe/Probe.cs
+          dotnet run --project probe/Probe.csproj -c Release
+          if ($LASTEXITCODE) { throw 'Baseline scan did not finish' }
