@@ -1,5 +1,5 @@
 name: XiaoZhu Windows 0.3.24 verification
-run-name: Windows 0.3.24 preflight checks 041746
+run-name: Windows 0.3.24 public checks 051624
 on:
   push:
     branches: [delivery/xiaozhu-daban-0.3.24-windows]
@@ -47,12 +47,12 @@ jobs:
           Remove-Item receiver.key
           if ((Get-FileHash checks.zip).Hash -ne '8a944ad1adc1c910aa355380626a3220738962802b91f7bd0cc6bb682fdba60e') { throw 'Release checks integrity mismatch' }
           [IO.Compression.ZipFile]::ExtractToDirectory("$env:RUNNER_TEMP/checks.zip","$env:RUNNER_TEMP/checks")
-      - name: Run Windows preflight acceptance on the release binaries
+      - name: Run Windows public acceptance on the release binaries
         run: |
           Set-Location "$env:RUNNER_TEMP/checks"
-          ./Check.ps1 -Mode preflight
+          ./Check.ps1 -Mode public
       - name: Keep the verified installers in the unpublished draft
-        if: "'preflight' == 'preflight'"
+        if: "'public' == 'preflight'"
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
